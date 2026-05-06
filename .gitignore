@@ -18,5 +18,5 @@ dataset/
 .DS_Store
 
 # Images/Outputs
-*.jpg
-*.png
+# *.jpg
+# *.png
