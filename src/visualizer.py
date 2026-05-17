@@ -92,7 +92,11 @@ def draw_tracks(frame, tracks: list) -> None:
         x1, y1, x2, y2 = track["bbox"]
         # Cast track_id to int — DeepSORT may return it as a string or other type
         color = get_color(int(track["track_id"]))
-        label = f"ID:{track['track_id']} {track['class_name']}"
+        person_name = track.get("person_name", "")
+        if person_name:
+            label = f"{person_name} ({track['class_name']})"
+        else:
+            label = f"ID:{track['track_id']} {track['class_name']}"
 
         # Draw bounding box (slightly thicker at 3px to indicate a confirmed track)
         cv2.rectangle(frame, (x1, y1), (x2, y2), color, 3)

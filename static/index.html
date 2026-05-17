@@ -46,6 +46,34 @@
                         <canvas id="analyticsChart"></canvas>
                     </div>
                 </div>
+
+                <!-- Face Registration Panel -->
+                <div class="panel rounded-xl p-5 shadow-xl">
+                    <h2 class="text-lg font-semibold text-white mb-3 border-b border-gray-700 pb-2">
+                        🧠 Face Registry
+                        <span class="text-xs text-gray-500 font-normal ml-2">Register known faces — unknown faces trigger alerts</span>
+                    </h2>
+                    <div class="flex flex-col md:flex-row gap-4">
+                        <!-- Registration Form -->
+                        <div class="flex-1 space-y-3">
+                            <input id="face-name-input" type="text" placeholder="Person name (e.g. Akash)"
+                                class="w-full bg-gray-800 text-white border border-gray-600 rounded px-3 py-2 text-sm focus:outline-none focus:border-indigo-500">
+                            <p class="text-xs text-gray-500">Stand in front of the camera, then click Capture & Register.</p>
+                            <button id="btn-register-face"
+                                class="w-full bg-indigo-600 hover:bg-indigo-700 text-white rounded py-2 text-sm font-semibold transition-colors flex items-center justify-center gap-2">
+                                📸 Capture & Register Face
+                            </button>
+                            <div id="face-reg-status" class="text-xs text-gray-400 text-center"></div>
+                        </div>
+                        <!-- Known Persons List -->
+                        <div class="flex-1">
+                            <p class="text-xs text-gray-400 mb-2 font-semibold uppercase tracking-wide">Known Persons (No Alert)</p>
+                            <div id="face-registry-list" class="space-y-1 max-h-40 overflow-y-auto">
+                                <p class="text-gray-500 text-xs">Loading...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
 
             <!-- Side Panel: Stats -->
@@ -132,6 +160,45 @@
                         </div>
                     </form>
                 </div>
+
+                <!-- Active Tracks Panel -->
+                <div class="panel p-5 rounded-xl">
+                    <h2 class="text-lg font-semibold text-white mb-3 border-b border-gray-700 pb-2">
+                        🎯 Active Tracks
+                        <span class="text-xs text-gray-500 font-normal ml-2">Click to name a person</span>
+                    </h2>
+                    <div id="active-tracks-list" class="space-y-2 max-h-52 overflow-y-auto text-sm">
+                        <p class="text-gray-500 text-xs">No active tracks...</p>
+                    </div>
+                </div>
+
+                <!-- Person Registry Panel -->
+                <div class="panel p-5 rounded-xl">
+                    <h2 class="text-lg font-semibold text-white mb-3 border-b border-gray-700 pb-2">
+                        👤 Person Registry
+                    </h2>
+                    <div id="persons-list" class="space-y-2 max-h-60 overflow-y-auto text-sm">
+                        <p class="text-gray-500 text-xs">No named persons yet...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Name Assignment Modal -->
+    <div id="name-modal" class="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-50 hidden">
+        <div class="panel rounded-xl p-6 w-80 space-y-4 border border-gray-600">
+            <h3 class="text-white font-bold text-lg">Name This Person</h3>
+            <p class="text-gray-400 text-sm">Track ID: <span id="modal-track-id" class="text-indigo-400 font-mono font-bold"></span></p>
+            <input id="modal-name-input" type="text" placeholder="Enter name (e.g. John)"
+                class="w-full bg-gray-800 text-white border border-gray-600 rounded px-3 py-2 text-sm focus:outline-none focus:border-indigo-500">
+            <div class="flex space-x-3">
+                <button id="modal-confirm" class="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white rounded py-2 text-sm font-semibold transition-colors">
+                    Assign Name
+                </button>
+                <button id="modal-cancel" class="flex-1 bg-gray-700 hover:bg-gray-600 text-white rounded py-2 text-sm font-semibold transition-colors">
+                    Cancel
+                </button>
             </div>
         </div>
     </div>

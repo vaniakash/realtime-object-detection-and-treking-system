@@ -17,6 +17,7 @@ dataset/
 # macOS
 .DS_Store
 
-# Images/Outputs
-# *.jpg
-# *.png
+# Images/Outputs (generated artifacts — do not commit)
+*.jpg
+*.png
+*.db

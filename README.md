@@ -1,3 +1,1 @@
-# object
-
-This is an object detection web app.
+.venv/bin/python app.py
